@@ -1,0 +1,278 @@
+:root {
+  color-scheme: dark;
+  --accent: #c1a2ff;
+  --edge: #36363f;
+  --panel: #1a1a21;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #101015;
+  color: #f6f5fb;
+  margin: 0;
+  font:
+    15px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    Arial,
+    sans-serif;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+h1 {
+  font-size: 25px;
+  letter-spacing: -1.3px;
+}
+svg {
+  color: var(--accent);
+}
+header,
+h1,
+.title,
+.row,
+.transport,
+label,
+.formats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+header {
+  padding: 18px 5vw;
+  border-bottom: 1px solid var(--edge);
+}
+button,
+select,
+input[type='text'] {
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  padding: 10px 14px;
+  background: #24242d;
+  color: inherit;
+  font: inherit;
+}
+button,
+select,
+input {
+  cursor: pointer;
+}
+button {
+  font-weight: 550;
+}
+button:hover:enabled,
+select:hover:enabled {
+  border-color: var(--accent);
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.62;
+}
+main {
+  max-width: 1230px;
+  margin: 4vh auto;
+  padding: 0 4vw 18px;
+}
+.title {
+  justify-content: flex-start;
+  margin: 0 0 18px;
+}
+h2 {
+  font-size: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#size,
+time,
+output {
+  font: 13px monospace;
+  color: #ccc8db;
+  white-space: nowrap;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  gap: 20px;
+}
+section,
+fieldset {
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  min-width: 0;
+  margin: 0;
+}
+section {
+  display: flex;
+  flex-direction: column;
+}
+.stage {
+  background:
+    radial-gradient(#2a2930 1px, transparent 1px) 0 0/15px 15px,
+    #0b0b0e;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 2%;
+  position: relative;
+}
+canvas {
+  width: 96%;
+  height: 94%;
+  object-fit: contain;
+  position: absolute;
+}
+.transport {
+  padding: 18px;
+}
+#play {
+  border-radius: 50%;
+  width: 41px;
+  height: 41px;
+  padding: 0;
+  flex-shrink: 0;
+}
+input[type='range'] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+  width: 100%;
+  margin: 0;
+}
+fieldset {
+  padding: 24px;
+}
+legend {
+  float: left;
+  width: 100%;
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: -0.7px;
+  margin: 0 0 22px;
+  padding: 0;
+}
+h3,
+.caption {
+  clear: both;
+  font-size: 15px;
+  line-height: 1.25;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+.formats {
+  gap: 7px;
+  margin-bottom: 24px;
+}
+.formats button {
+  flex: 1;
+  background: transparent;
+  padding-inline: 6px;
+}
+.formats button[aria-pressed='true'] {
+  color: var(--accent);
+  background: #362c4a;
+  border-color: var(--accent);
+}
+label,
+output,
+p {
+  font-size: 14px;
+  color: #bdbbc8;
+}
+.row output {
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+label:has(input[type='range']) {
+  display: grid;
+  grid-template-columns: 56px 1fr 54px;
+  margin: 14px 0;
+}
+label output {
+  text-align: right;
+}
+.caption {
+  margin-top: 25px;
+  color: inherit;
+}
+input[type='text'] {
+  width: 100%;
+  margin: 0 0 14px;
+  cursor: text;
+  background: #111116;
+}
+select,
+input[type='color'] {
+  padding: 6px 7px;
+  border-radius: 7px;
+}
+input[type='color'] {
+  width: 36px;
+  height: 34px;
+  border: 1px solid var(--edge);
+  background: #24242d;
+  padding: 1px 3px;
+}
+#export {
+  background: var(--accent);
+  color: #191327;
+  width: 100%;
+  margin-top: 24px;
+  padding: 13px;
+}
+#export:hover:enabled,
+#play:hover:enabled {
+  background: #ddc9ff;
+  color: #111;
+}
+a {
+  color: var(--accent);
+}
+@media (max-width: 840px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  main {
+    margin: 18px auto;
+  }
+  .stage {
+    flex: none;
+    height: clamp(210px, 57vw, 380px);
+  }
+  .transport {
+    padding: 10px 12px;
+  }
+  fieldset {
+    padding: 18px;
+  }
+  legend {
+    display: none;
+  }
+  h1 {
+    font-size: 21px;
+    gap: 6px;
+  }
+  svg {
+    width: 27px;
+  }
+  header {
+    padding: 12px 4vw;
+  }
+  .formats,
+  .caption,
+  #export {
+    margin-block: 12px;
+  }
+  .caption {
+    margin-top: 16px;
+  }
+  #export {
+    margin-bottom: 0;
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "template": {
+    "slug": "demo-clipper",
+    "title": "Slicelight",
+    "kind": "Video clipper for social posts",
+    "description": "Trim a local video, crop it for social posts, add a caption and export the clip in your browser.",
+    "overview": {
+      "about": "Build a browser video editor for vertical shorts and square clips. Try the included animation, drag the trim controls and place a caption. Edit the caption styles in editor.js to match your channel.",
+      "includes": [
+        "Original eight-second sample with sound",
+        "Landscape, vertical and square crops",
+        "Caption placement and color controls",
+        "Real-time recording in supported browsers"
+      ]
+    },
+    "tags": [
+      "Video",
+      "Creator tools",
+      "Apps"
+    ],
+    "cover": {
+      "path": "docs/art/cover.webp",
+      "caption": "Slicelight cover"
+    },
+    "screenshots": [
+      {
+        "path": "docs/art/desktop.webp",
+        "caption": "Slicelight on desktop",
+        "dimensions": {
+          "width": 1280,
+          "height": 850
+        }
+      },
+      {
+        "path": "docs/art/mobile.webp",
+        "caption": "Slicelight on mobile",
+        "dimensions": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": "Can I trim a video without uploading it?",
+        "answer": "Yes. Your file stays on the device. Keep the tab visible while it records in real time. Export formats depend on browser support."
+      }
+    ]
+  },
+  "workspace": {
+    "runtime": "worker"
+  }
+}

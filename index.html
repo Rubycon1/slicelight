@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Slicelight · Střihač videa</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="editor.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>
+        <svg viewBox="0 0 42 35" fill="currentColor" width="36" aria-hidden="true">
+          <path d="M14 1h11L11 34H0Zm17 0h11L28 34H17Z" /></svg
+        >Slicelight
+      </h1>
+      <input type="file" id="file" accept="video/*" hidden />
+      <button id="open">＋ Otevřít video</button>
+    </header>
+    <main>
+      <div class="title">
+        <h2 id="name">ridge.mp4</h2>
+        <span id="size"></span>
+      </div>
+      <div class="workspace">
+        <section aria-label="Náhled videa">
+          <div class="stage">
+            <video hidden playsinline preload="auto"></video>
+            <canvas width="960" height="540" aria-label="Upravený náhled"></canvas>
+          </div>
+          <div class="transport">
+            <button id="play" aria-label="Přehrát" disabled>▶</button>
+            <input id="seek" aria-label="Posun časové osy" type="range" step=".01" value="0" disabled />
+            <time>0.0 / 8.0s</time>
+          </div>
+        </section>
+        <fieldset disabled>
+          <legend>Nastavení klipu</legend>
+          <h3>Formát</h3>
+          <div class="formats">
+            <button aria-pressed="true">16:9</button>
+            <button aria-pressed="false">9:16</button>
+            <button aria-pressed="false">1:1</button>
+          </div>
+          <div class="row">
+            <h3>Střih</h3>
+            <output id="duration"></output>
+          </div>
+          <label
+            >Začátek<input
+              id="start"
+              type="range"
+              value="0"
+              step=".1"
+              aria-label="Čas začátku" /><output for="start"></output
+          ></label>
+          <label
+            >Konec<input id="end" type="range" step=".1" aria-label="Čas konce" /><output
+              for="end"
+            ></output
+          ></label>
+          <label class="caption" for="caption">Popisek</label>
+          <input
+            id="caption"
+            type="text"
+            maxlength="54"
+            value="Honba za světlem"
+            placeholder="Zadejte popisek"
+          />
+          <div class="row">
+            <label>Barva<input id="color" type="color" value="#fff5bd" /></label>
+            <label
+              >Pozice<select id="position">
+                <option>Nahoře</option>
+                <option selected>Uprostřed</option>
+                <option>Dole</option>
+              </select></label
+            >
+          </div>
+          <button id="export">Exportovat klip ↓</button>
+        </fieldset>
+      </div>
+      <p role="status">Zpracování probíhá jen na tomto zařízení.</p>
+      <a hidden id="save">Stáhnout znovu ↓</a>
+    </main>
+  </body>
+</html>
