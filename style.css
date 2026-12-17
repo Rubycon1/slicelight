@@ -47,13 +47,35 @@ header {
 }
 button,
 select,
-input[type='text'] {
+input[type='text'],
+#download {
   border: 1px solid var(--edge);
   border-radius: 9px;
   padding: 10px 14px;
   background: #24242d;
   color: inherit;
   font: inherit;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#download {
+  text-decoration: none;
+  font-weight: 550;
+  white-space: nowrap;
+}
+#download:hover {
+  border-color: var(--accent);
+}
+.hint {
+  margin: 4px 0 0;
+}
+.hint code {
+  color: #e7e4f3;
 }
 button,
 select,
@@ -263,6 +285,15 @@ a {
   }
   header {
     padding: 12px 4vw;
+    flex-wrap: wrap;
+  }
+  .actions {
+    gap: 8px;
+  }
+  #download,
+  #open {
+    padding: 8px 11px;
+    font-size: 14px;
   }
   .formats,
   .caption,

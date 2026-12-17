@@ -8,6 +8,13 @@ Spusťte v této složce `python3 -m http.server 8000` a otevřete [localhost](h
 
 Zkuste svislý formát, nastavte Začátek na 1 sekundu a Konec na 4 sekundy a popisek posuňte nahoru. Stiskněte **Exportovat klip** a nechte kartu zobrazenou. Prohlížeč nahrává v reálném čase. Přesnost časování a snímková frekvence závisí na výkonu zařízení. Chrome obvykle uloží WebM. Jiné prohlížeče mohou použít MP4 nebo nahrávání vůbec nepodporují.
 
+## Stažení do PC nebo telefonu
+
+Celá aplikace je jen pár souborů, takže funguje i offline. Tlačítko **Stáhnout aplikaci** stáhne `slicelight.zip`:
+
+- **PC:** ZIP rozbalte a dvojklikem otevřete `index.html`. Ukázkové `ridge.mp4` se načte samo, další videa přidáte tlačítkem **Otevřít video**.
+- **Telefon:** ZIP stáhněte, v aplikaci pro soubory ho rozbalte a `index.html` otevřete v Chrome. Výběr vlastního videa závisí na tom, zda váš správce souborů umí předat soubor prohlížeči.
+
 ## Přizpůsobení
 
 1. V `index.html` změňte výchozí popisek, barvu a název ukázkového souboru. `ridge.mp4` nahraďte krátkým videem se stejným názvem.

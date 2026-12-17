@@ -15,7 +15,10 @@
         >Slicelight
       </h1>
       <input type="file" id="file" accept="video/*" hidden />
-      <button id="open">＋ Otevřít video</button>
+      <div class="actions">
+        <a id="download" href="slicelight.zip" download>↓ Stáhnout aplikaci</a>
+        <button id="open">＋ Otevřít video</button>
+      </div>
     </header>
     <main>
       <div class="title">
@@ -81,6 +84,10 @@
         </fieldset>
       </div>
       <p role="status">Zpracování probíhá jen na tomto zařízení.</p>
+      <p class="hint">
+        Aplikace funguje i offline. Stáhněte si ZIP, rozbalte ho a otevřete
+        <code>index.html</code> v prohlížeči.
+      </p>
       <a hidden id="save">Stáhnout znovu ↓</a>
     </main>
   </body>
