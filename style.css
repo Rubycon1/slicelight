@@ -47,8 +47,7 @@ header {
 }
 button,
 select,
-input[type='text'],
-#download {
+input[type='text'] {
   border: 1px solid var(--edge);
   border-radius: 9px;
   padding: 10px 14px;
@@ -63,19 +62,13 @@ input[type='text'],
   gap: 10px;
   flex-wrap: wrap;
 }
-#download {
-  text-decoration: none;
-  font-weight: 550;
+#install {
   white-space: nowrap;
-}
-#download:hover {
   border-color: var(--accent);
+  color: var(--accent);
 }
 .hint {
   margin: 4px 0 0;
-}
-.hint code {
-  color: #e7e4f3;
 }
 button,
 select,
@@ -290,7 +283,7 @@ a {
   .actions {
     gap: 8px;
   }
-  #download,
+  #install,
   #open {
     padding: 8px 11px;
     font-size: 14px;

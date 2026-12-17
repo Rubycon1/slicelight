@@ -4,6 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Slicelight · Střihač videa</title>
+    <meta name="theme-color" content="#101015" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Slicelight" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <link rel="stylesheet" href="style.css" />
     <script defer src="editor.js"></script>
   </head>
@@ -16,7 +24,7 @@
       </h1>
       <input type="file" id="file" accept="video/*" hidden />
       <div class="actions">
-        <a id="download" href="slicelight.zip" download>↓ Stáhnout aplikaci</a>
+        <button id="install" hidden>↓ Nainstalovat aplikaci</button>
         <button id="open">＋ Otevřít video</button>
       </div>
     </header>
@@ -84,9 +92,8 @@
         </fieldset>
       </div>
       <p role="status">Zpracování probíhá jen na tomto zařízení.</p>
-      <p class="hint">
-        Aplikace funguje i offline. Stáhněte si ZIP, rozbalte ho a otevřete
-        <code>index.html</code> v prohlížeči.
+      <p class="hint" id="installHint">
+        Aplikaci můžete nainstalovat přímo z Chrome a pak funguje i offline.
       </p>
       <a hidden id="save">Stáhnout znovu ↓</a>
     </main>

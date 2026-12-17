@@ -218,3 +218,40 @@ get('export').onclick = async () => {
     setBusy(false)
   }
 }
+
+// Installable app: Chrome shows its install prompt through beforeinstallprompt.
+const installBtn = get('install')
+const installHint = get('installHint')
+let installPrompt
+const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone
+if (standalone) {
+  installHint.textContent = 'Aplikace je nainstalovaná a funguje offline.'
+} else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+  installHint.textContent =
+    'Instalace na iPhone nebo iPad: v menu prohlížeče zvolte Sdílet → Přidat na plochu.'
+}
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault()
+  installPrompt = event
+  installBtn.hidden = false
+  installHint.textContent = 'Nainstalujte aplikaci do zařízení a používejte ji i offline.'
+})
+installBtn.onclick = async () => {
+  if (!installPrompt) return
+  installBtn.disabled = true
+  await installPrompt.prompt()
+  await installPrompt.userChoice
+  installPrompt = null
+  installBtn.disabled = false
+  installBtn.hidden = true
+}
+window.addEventListener('appinstalled', () => {
+  installPrompt = null
+  installBtn.hidden = true
+  installHint.textContent = 'Aplikace je nainstalovaná a funguje offline.'
+})
+
+// Service worker caches the app so it opens without a connection.
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}))
+}

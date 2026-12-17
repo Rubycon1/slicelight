@@ -8,12 +8,15 @@ Spusťte v této složce `python3 -m http.server 8000` a otevřete [localhost](h
 
 Zkuste svislý formát, nastavte Začátek na 1 sekundu a Konec na 4 sekundy a popisek posuňte nahoru. Stiskněte **Exportovat klip** a nechte kartu zobrazenou. Prohlížeč nahrává v reálném čase. Přesnost časování a snímková frekvence závisí na výkonu zařízení. Chrome obvykle uloží WebM. Jiné prohlížeče mohou použít MP4 nebo nahrávání vůbec nepodporují.
 
-## Stažení do PC nebo telefonu
+## Instalace do PC nebo telefonu
 
-Celá aplikace je jen pár souborů, takže funguje i offline. Tlačítko **Stáhnout aplikaci** stáhne `slicelight.zip`:
+Slicelight je PWA, takže si ho lze nainstalovat přímo z prohlížeče a používat i bez připojení. Funguje na `https://clipper.digital-studio.cz` (nebo na localhostu).
 
-- **PC:** ZIP rozbalte a dvojklikem otevřete `index.html`. Ukázkové `ridge.mp4` se načte samo, další videa přidáte tlačítkem **Otevřít video**.
-- **Telefon:** ZIP stáhněte, v aplikaci pro soubory ho rozbalte a `index.html` otevřete v Chrome. Výběr vlastního videa závisí na tom, zda váš správce souborů umí předat soubor prohlížeči.
+- **PC (Chrome, Edge):** v adresním řádku klikněte na ikonu instalace, nebo v aplikaci na **Nainstalovat aplikaci**. Přibude samostatná ikona a okno bez adresního řádku.
+- **Android (Chrome):** menu ⋮ → **Přidat na plochu** / **Nainstalovat aplikaci**.
+- **iPhone a iPad (Safari):** Sdílet → **Přidat na plochu**. Safari nenabízí instalační výzvu, aplikace na to upozorní textem.
+
+Po prvním načtení si service worker (`sw.js`) uloží soubory do mezipaměti, takže se aplikace otevře i offline. Po aktualizaci na serveru se nová verze načte při nejbližším připojení.
 
 ## Přizpůsobení
 
